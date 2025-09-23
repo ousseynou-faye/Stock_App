@@ -1,4 +1,4 @@
-version: "3.9"
+# stock-app/docker-compose.dev.yml
 services:
   db:
     image: postgres:16
@@ -6,6 +6,7 @@ services:
       POSTGRES_PASSWORD: postgres
       POSTGRES_DB: stock
     ports: ["5432:5432"]
+
   api:
     build: ./backend
     env_file: ./backend/.env.example
@@ -13,10 +14,13 @@ services:
     ports: ["8000:8000"]
     depends_on: [db]
     command: uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+
   web:
-    working_dir: /app
     image: node:20
+    working_dir: /app
     volumes: ["./frontend:/app"]
+    environment:
+      - VITE_API_URL=http://localhost:8000/api
     command: sh -c "npm i && npm run dev -- --host"
     ports: ["5173:5173"]
     depends_on: [api]

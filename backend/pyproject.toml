@@ -6,12 +6,13 @@ dependencies = [
   "uvicorn[standard]>=0.30",
   "sqlalchemy>=2.0",
   "psycopg[binary]>=3.2",
-  "pydantic>=2.7",
+  "pydantic[email]>=2.7",      # <- important pour EmailStr
   "python-jose[cryptography]>=3.3",
   "passlib[bcrypt]>=1.7",
+  "bcrypt>=4.0.1,<4.1",
   "alembic>=1.13",
   "python-dotenv>=1.0",
-  "reportlab>=4.2",   # PDF invoices (simple, portable)
+  "reportlab>=4.2",            # PDF invoices (simple, portable)
 ]
 requires-python = ">=3.10"
 
